@@ -97,7 +97,6 @@ main{max-width:1050px;margin:auto;padding:10px 18px 40px}.hero{border:1px solid 
 .tax-empty{text-align:center;color:#8a7a6a;font-size:12px;padding:18px 10px;line-height:1.5}
 .tax-empty b{color:#c9a558}
 
-/* ===== МОДАЛКА АНТИКЛИКЕРА ===== */
 .ac-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
 .ac-backdrop.show{display:flex}
 .ac-modal{max-width:420px;width:100%;background:linear-gradient(145deg,#241713,#140f0c);border:2px solid #c45a3a;border-radius:20px;padding:22px;text-align:center;box-shadow:0 20px 60px #000c}
@@ -189,7 +188,6 @@ main{max-width:1050px;margin:auto;padding:10px 18px 40px}.hero{border:1px solid 
 </main>
 <div class="toast" id="toast"></div>
 
-<!-- Модалка антиавтокликера -->
 <div class="ac-backdrop" id="acModal">
  <div class="ac-modal" id="acModalBox">
   <div class="ac-modal-icon" id="acModalIcon">⚠️</div>
@@ -250,11 +248,18 @@ const STOCK_BASE_CAP = 100;
 const REPEAT_PRICE_MULT = 1.5;
 
 /* ================================================================
-   2. СОХРАНЕНИЕ
+   2. СОХРАНЕНИЕ (ПО АККАУНТУ TELEGRAM)
    ================================================================ */
-const SAVE_KEY = 'millionEmpireSave';
-const SAVE_BACKUP_KEY = 'millionEmpireSave_backup';
 const SAVE_VERSION = 7;
+const LEGACY_SAVE_KEY = 'millionEmpireSave';
+const LEGACY_BACKUP_KEY = 'millionEmpireSave_backup';
+
+function userScope(){
+  if(tgUser && tgUser.id != null) return 'u' + String(tgUser.id);
+  return 'web';
+}
+function getSaveKey(){ return LEGACY_SAVE_KEY + '_' + userScope(); }
+function getBackupKey(){ return LEGACY_BACKUP_KEY + '_' + userScope(); }
 
 const fresh = () => ({
   version: SAVE_VERSION,
@@ -365,26 +370,51 @@ function migrate(data, fromVersion){
 }
 
 function load(){
+  const key = getSaveKey();
+  const backup = getBackupKey();
+
   let raw = null;
-  try { raw = localStorage.getItem(SAVE_KEY); } catch(e){}
+  try { raw = localStorage.getItem(key); } catch(e){}
   let data = null;
   if(raw){ try { data = JSON.parse(raw); } catch(e){ data = null; } }
+
+  /* Первый запуск после обновления: если у аккаунта ещё нет своего сохранения,
+     но осталось старое общее — забираем его один раз и удаляем общее,
+     чтобы другие аккаунты на этом устройстве не получили ту же копию. */
   if(!data || typeof data !== 'object' || Array.isArray(data)){
     try {
-      const b = localStorage.getItem(SAVE_BACKUP_KEY);
+      const legacyRaw = localStorage.getItem(LEGACY_SAVE_KEY);
+      if(legacyRaw){
+        const legacyData = JSON.parse(legacyRaw);
+        if(legacyData && typeof legacyData === 'object' && !Array.isArray(legacyData)){
+          data = legacyData;
+          try { localStorage.setItem(key, legacyRaw); } catch(e){}
+          try { localStorage.removeItem(LEGACY_SAVE_KEY); } catch(e){}
+          try { localStorage.removeItem(LEGACY_BACKUP_KEY); } catch(e){}
+        }
+      }
+    } catch(e){}
+  }
+
+  if(!data || typeof data !== 'object' || Array.isArray(data)){
+    try {
+      const b = localStorage.getItem(backup);
       if(b){ const bd = JSON.parse(b); if(bd && typeof bd === 'object' && !Array.isArray(bd)) data = bd; }
     } catch(e){}
   }
+
   if(!data || typeof data !== 'object' || Array.isArray(data)) return fresh();
+
   const fromVersion = Math.max(1, Math.floor(Number(data.version) || 1));
   if(fromVersion < SAVE_VERSION && raw){
-    try { localStorage.setItem(SAVE_BACKUP_KEY, raw); } catch(e){}
+    try { localStorage.setItem(backup, raw); } catch(e){}
   }
+
   try { return migrate(data, fromVersion); }
   catch(err){
     console.warn('MILLION EMPIRE: ошибка миграции', err);
     try {
-      const b = localStorage.getItem(SAVE_BACKUP_KEY);
+      const b = localStorage.getItem(backup);
       const fallback = b ? JSON.parse(b) : data;
       return normalize(fallback);
     } catch(err2){ return fresh(); }
@@ -395,9 +425,11 @@ function save(){
   state.last = Date.now();
   state.version = SAVE_VERSION;
   try {
-    const prev = localStorage.getItem(SAVE_KEY);
-    if(prev) localStorage.setItem(SAVE_BACKUP_KEY, prev);
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    const key = getSaveKey();
+    const backup = getBackupKey();
+    const prev = localStorage.getItem(key);
+    if(prev) localStorage.setItem(backup, prev);
+    localStorage.setItem(key, JSON.stringify(state));
   } catch(e){}
   $('saveState').textContent = '● Прогресс сохранён';
 }
@@ -1975,7 +2007,6 @@ getReferralCode();
 autoAcceptIncomingRef();
 render();
 
-/* запрет выделения/контекстного меню на монете */
 $('tapCoin').addEventListener('contextmenu', e => e.preventDefault());
 $('tapCoin').addEventListener('selectstart', e => e.preventDefault());
 $('tapCoin').addEventListener('dragstart', e => e.preventDefault());
@@ -1992,21 +2023,16 @@ $('tapCoin').addEventListener('dragstart', e => e.preventDefault());
 
 $('tapCoin').onclick = e => {
   if(Date.now() < (state.tapLockUntil || 0)) return;
-
   if(checkAutoclicker(e)) return;
-
   ensureTapDay();
-
   if((state.tapCount || 0) >= TAP_LIMIT){
     toast('Дневной лимит нажатий исчерпан. Возвращайся завтра!');
     return;
   }
-
   state.tapCount = (state.tapCount || 0) + 1;
   const gain = tapValue();
   state.money += gain;
   state.totalEarned += gain;
-
   const f = document.createElement('span');
   f.className = 'float';
   f.textContent = '+' + gain + ' MIL';
@@ -2014,7 +2040,6 @@ $('tapCoin').onclick = e => {
   f.style.top  = (e.clientY || window.innerHeight / 2) + 'px';
   document.body.appendChild(f);
   setTimeout(() => f.remove(), 800);
-
   save(); render();
 };
 
