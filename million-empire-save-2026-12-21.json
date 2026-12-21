@@ -1,0 +1,19 @@
+{
+  "game": "MILLION EMPIRE",
+  "saveVersion": 2,
+  "exportedAt": "2026-12-21T16:50:39.193Z",
+  "data": {
+    "saveVersion": 2,
+    "money": 206,
+    "owned": {},
+    "levels": {},
+    "upgradeLevels": {},
+    "last": 1797871839193,
+    "updatedAt": 1797871839193,
+    "totalEarned": 6,
+    "tapDay": "2026-12-21",
+    "tapCount": 6,
+    "lastActiveDay": "2026-12-21",
+    "taxPaidDay": ""
+  }
+}
