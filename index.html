@@ -8,15 +8,19 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#10100f;--panel:#1b1a17;--panel2:#24221d;--gold:#e5c477;--gold2:#a9843f;--cream:#f8efd9;--muted:#a69c88;--green:#80b18a;--red:#dc8374}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#40331d 0,#171612 42%,#0d0d0c 100%);color:var(--cream);font-family:Inter,Arial,sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer}header{max-width:1050px;margin:auto;padding:24px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#40331d 0,#171612 42%,#0d0d0c 100%);color:var(--cream);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+header{max-width:1050px;margin:auto;padding:24px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;border:1px solid #d5b66b;background:linear-gradient(145deg,#49391d,#17130d);display:grid;place-items:center;color:#f5d98f;font: bold 24px Georgia;box-shadow:inset 0 1px 8px #f4d68b33,0 6px 16px #0008}
 h1{font: bold clamp(18px,3vw,26px) Georgia,serif;letter-spacing:1.6px;margin:0;color:#f4d99a}.subtitle{font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:4px}.save{font-size:12px;color:var(--green);background:#19251c;border:1px solid #38533b;border-radius:20px;padding:8px 12px}
 main{max-width:1050px;margin:auto;padding:10px 18px 40px}.hero{border:1px solid #806738;border-radius:22px;background:linear-gradient(135deg,#292318,#171510 65%,#302619);padding:22px;position:relative;overflow:hidden;box-shadow:0 18px 50px #0008,inset 0 1px #fff1}
 .hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #d8b96b22;border-radius:50%;right:-80px;top:-100px;box-shadow:0 0 0 22px #d8b96b0b,0 0 0 48px #d8b96b08;pointer-events:none}
 .hero-label{color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}.balance{font: bold clamp(34px,7vw,58px) Georgia,serif;color:#f4d68e;margin:8px 0 3px;text-shadow:0 3px 20px #d7ae4c33}.coinline{font-size:13px;color:#c5b99f}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{background:#0d0d0bb0;border:1px solid #66532f;border-radius:12px;padding:10px 13px;min-width:120px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:var(--cream);font-size:17px;margin-top:4px}.stat b.neg{color:#e89888}.stat b.pos{color:#8fd09a}
-.tap-area{display:grid;place-items:center;padding:26px 0 10px}.coin{width:min(54vw,210px);aspect-ratio:1;border-radius:50%;border:5px solid #f1d68e;background:radial-gradient(circle at 34% 26%,#fff0bd 0,#d8b15d 18%,#866125 53%,#39270d 72%,#d7b25f 74%,#65491b 100%);box-shadow:0 12px 0 #594016,0 20px 34px #0009,inset 0 0 0 5px #7c5c26,inset 0 0 20px #fff5;display:grid;place-items:center;color:#493312;position:relative;transition:transform .08s;user-select:none;touch-action:manipulation}
-.coin:active{transform:translateY(7px) scale(.97);box-shadow:0 5px 0 #594016,0 12px 22px #0009,inset 0 0 0 5px #7c5c26}.coin-inner{width:72%;height:72%;border:2px solid #805c20;border-radius:50%;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 10px #684a1a66}.coin-mark{font: bold clamp(34px,8vw,52px) Georgia,serif;letter-spacing:2px}.coin-caption{font-size:10px;letter-spacing:3px;font-weight:bold;margin-top:2px}.tap-hint{color:var(--muted);font-size:13px;margin-top:14px}.float{position:fixed;pointer-events:none;font-weight:bold;color:#ffe29a;text-shadow:0 2px 6px #000;font-size:20px;z-index:10;animation:rise .75s ease-out forwards}@keyframes rise{to{transform:translateY(-75px);opacity:0}}
+.tap-area{display:grid;place-items:center;padding:26px 0 10px}.coin{width:min(54vw,210px);aspect-ratio:1;border-radius:50%;border:5px solid #f1d68e;background:radial-gradient(circle at 34% 26%,#fff0bd 0,#d8b15d 18%,#866125 53%,#39270d 72%,#d7b25f 74%,#65491b 100%);box-shadow:0 12px 0 #594016,0 20px 34px #0009,inset 0 0 0 5px #7c5c26,inset 0 0 20px #fff5;display:grid;place-items:center;color:#493312;position:relative;transition:transform .08s;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;outline:none}
+.coin:active,.coin:focus,.coin:focus-visible{outline:none}
+.coin:active{transform:translateY(7px) scale(.97);box-shadow:0 5px 0 #594016,0 12px 22px #0009,inset 0 0 0 5px #7c5c26}.coin-inner{width:72%;height:72%;border:2px solid #805c20;border-radius:50%;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 10px #684a1a66;pointer-events:none}.coin-mark{font: bold clamp(34px,8vw,52px) Georgia,serif;letter-spacing:2px;pointer-events:none}.coin-caption{font-size:10px;letter-spacing:3px;font-weight:bold;margin-top:2px;pointer-events:none}.tap-hint{color:var(--muted);font-size:13px;margin-top:14px;text-align:center}.float{position:fixed;pointer-events:none;font-weight:bold;color:#ffe29a;text-shadow:0 2px 6px #000;font-size:20px;z-index:10;animation:rise .75s ease-out forwards}@keyframes rise{to{transform:translateY(-75px);opacity:0}}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:28px 0 12px}.section-head h2{font: bold 22px Georgia,serif;margin:0;color:#f1d79d}.section-head small{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.business{background:linear-gradient(145deg,#242119,#171612);border:1px solid #514329;border-radius:16px;padding:15px;box-shadow:0 8px 20px #0004;display:flex;flex-direction:column;gap:10px;transition:box-shadow .3s}.business.pulse{animation:cardPulse 1.2s ease}
 @keyframes cardPulse{0%,100%{box-shadow:0 8px 20px #0004}50%{box-shadow:0 0 0 2px #e5c477,0 8px 28px #e5c47755}}
@@ -60,7 +64,7 @@ main{max-width:1050px;margin:auto;padding:10px 18px 40px}.hero{border:1px solid 
 .ref-share-btn{width:100%;border:1px solid #4a9ad4;background:linear-gradient(180deg,#5aaee0,#2a6a9a);color:#fff;border-radius:10px;padding:12px;font-weight:bold;font-size:13px;box-shadow:0 3px 0 #1a4a6a;margin-bottom:12px}
 .ref-share-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1a4a6a}
 .ref-input-row{display:flex;gap:8px;margin-bottom:12px}
-.ref-input{flex:1;background:#0e1318;border:1px solid #3a5568;border-radius:10px;padding:10px 12px;color:#f0e0c0;font:bold 14px 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase;min-width:0}
+.ref-input{flex:1;background:#0e1318;border:1px solid #3a5568;border-radius:10px;padding:10px 12px;color:#f0e0c0;font:bold 14px 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase;min-width:0;user-select:text;-webkit-user-select:text}
 .ref-input::placeholder{color:#5a6a7a;font-weight:normal;letter-spacing:0;text-transform:none}
 .ref-input:disabled{opacity:.5;cursor:not-allowed}
 .ref-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
@@ -92,6 +96,19 @@ main{max-width:1050px;margin:auto;padding:10px 18px 40px}.hero{border:1px solid 
 .tax-item-right b{font-size:13px;color:#e8b878;white-space:nowrap}
 .tax-empty{text-align:center;color:#8a7a6a;font-size:12px;padding:18px 10px;line-height:1.5}
 .tax-empty b{color:#c9a558}
+
+/* ===== МОДАЛКА АНТИКЛИКЕРА ===== */
+.ac-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.ac-backdrop.show{display:flex}
+.ac-modal{max-width:420px;width:100%;background:linear-gradient(145deg,#241713,#140f0c);border:2px solid #c45a3a;border-radius:20px;padding:22px;text-align:center;box-shadow:0 20px 60px #000c}
+.ac-modal.final{border-color:#ff4a2a;box-shadow:0 0 40px #ff4a2a55,0 20px 60px #000c}
+.ac-modal.wipe{border-color:#ff2020;background:linear-gradient(145deg,#2a0f0f,#140808)}
+.ac-modal-icon{font-size:46px;line-height:1;margin-bottom:10px}
+.ac-modal-title{font:bold 20px Georgia,serif;color:#ffcf9a;margin-bottom:10px}
+.ac-modal.final .ac-modal-title,.ac-modal.wipe .ac-modal-title{color:#ff8a70}
+.ac-modal-text{font-size:13px;color:#d8c4a8;line-height:1.5;margin-bottom:18px}
+.ac-modal-btn{width:100%;border:1px solid #d3a05a;background:linear-gradient(180deg,#e8b878,#b07a3a);color:#2a1808;border-radius:10px;padding:12px;font-weight:bold;font-size:14px;box-shadow:0 3px 0 #6a4420}
+.ac-modal-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #6a4420}
 
 @media(min-width:760px){.hero-layout{display:grid;grid-template-columns:1fr 320px;align-items:center;gap:20px}.tap-area{padding:0}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){header{padding:18px 13px 10px}main{padding:8px 12px 32px}.hero{padding:17px}.grid{gap:8px}.business{padding:11px}.biz-icon{width:38px;height:38px}.biz-name{font-size:13px}.buy{font-size:12px;padding:9px 7px}.stat{min-width:calc(50% - 5px);flex:1}.tax-total{flex-direction:column;align-items:stretch}.tax-all{width:100%}.econ-grid{grid-template-columns:1fr}}
@@ -168,12 +185,25 @@ main{max-width:1050px;margin:auto;padding:10px 18px 40px}.hero{border:1px solid 
  <section class="grid" id="businesses"></section>
  <div class="section-head"><h2>Улучшения</h2><small>Увеличивай прибыль</small></div>
  <section id="upgrades"></section>
- <p class="notice">Это ранний игровой прототип. MIL — виртуальная игровая валюта: она не имеет денежной стоимости, не выводится, не обменивается на бирже и не является криптотокеном или инвестиционным инструментом. Прогресс сохраняется в этом браузере на этом устройстве. Налог оплачивается раз в день; если не оплатить до конца дня, один бизнес будет продан без возврата. При обновлениях игры имущество сохраняется.</p>
+ <p class="notice">Это ранний игровой прототип. MIL — виртуальная игровая валюта: она не имеет денежной стоимости, не выводится, не обменивается на бирже и не является криптотокеном или инвестиционным инструментом. Прогресс сохраняется в этом браузере на этом устройстве. Налог оплачивается раз в день; если не оплатить до конца дня, один бизнес будет продан без возврата. При обновлениях игры имущество сохраняется. Использование автокликеров и скриптов запрещено: 1-е нарушение — предупреждение, 2-е — крайнее предупреждение, 3-е — полное обнуление аккаунта.</p>
 </main>
 <div class="toast" id="toast"></div>
 
+<!-- Модалка антиавтокликера -->
+<div class="ac-backdrop" id="acModal">
+ <div class="ac-modal" id="acModalBox">
+  <div class="ac-modal-icon" id="acModalIcon">⚠️</div>
+  <div class="ac-modal-title" id="acModalTitle">Предупреждение</div>
+  <div class="ac-modal-text" id="acModalText"></div>
+  <button class="ac-modal-btn" id="acModalBtn">Понятно</button>
+ </div>
+</div>
+
 <script type="module">
-const TELEGRAM_BOT_USERNAME = 'million_empire_bot';
+/* ================================================================
+   0. TELEGRAM WEBAPP
+   ================================================================ */
+const TELEGRAM_BOT_USERNAME = '';
 const WELCOME_BONUS = 100;
 const REFERRAL_REWARD = 500;
 const PENDING_REFERRALS_KEY = 'millionEmpirePendingReferrals';
@@ -197,6 +227,9 @@ if(!incomingRef){
 }
 if(incomingRef) incomingRef = String(incomingRef).trim().toUpperCase();
 
+/* ================================================================
+   1. ДАННЫЕ ИГРЫ
+   ================================================================ */
 const catalog = [
  {id:'kiosk',  name:'Киоск',        icon:'🏪', base:400,      unitRevenue:2,    unitCost:0.6,  fixedDaily:40,     maxDemand:100,  seasonality:0.15, desc:'Маленький бизнес. 100 клиентов в день, выручка 2 MIL с клиента.'},
  {id:'cafe',   name:'Кофейня',      icon:'☕', base:1500,     unitRevenue:10,   unitCost:3,    fixedDaily:250,    maxDemand:150,  seasonality:0.20, desc:'Кофе и атмосфера. 150 клиентов, 10 MIL с клиента.'},
@@ -216,9 +249,12 @@ const TAP_LIMIT = 200;
 const STOCK_BASE_CAP = 100;
 const REPEAT_PRICE_MULT = 1.5;
 
+/* ================================================================
+   2. СОХРАНЕНИЕ
+   ================================================================ */
 const SAVE_KEY = 'millionEmpireSave';
 const SAVE_BACKUP_KEY = 'millionEmpireSave_backup';
-const SAVE_VERSION = 6;
+const SAVE_VERSION = 7;
 
 const fresh = () => ({
   version: SAVE_VERSION,
@@ -232,7 +268,8 @@ const fresh = () => ({
   lastActiveDay: '', taxPaidDay: '',
   day: 0, inflation: 1.0, taxRate: 0.25, stockPrice: 1.0, debt: 0, stock: 0,
   dailyNoise: {}, breakdown: {}, currentEvent: null, history: [], todayPlan: null, stockMult: 1.5,
-  referralCode: '', referredBy: '', referralEarnings: 0, invitedCount: 0
+  referralCode: '', referredBy: '', referralEarnings: 0, invitedCount: 0,
+  autoclickStrikes: 0, tapLockUntil: 0
 });
 
 function num(v, fallback){ return (typeof v === 'number' && isFinite(v) && v >= 0) ? v : fallback; }
@@ -263,6 +300,8 @@ function normalize(s){
   out.referredBy = (typeof s.referredBy === 'string') ? s.referredBy : '';
   out.referralEarnings = num(s.referralEarnings, 0);
   out.invitedCount = Math.max(0, Math.floor(num(s.invitedCount, 0)));
+  out.autoclickStrikes = Math.min(2, Math.max(0, Math.floor(num(s.autoclickStrikes, 0))));
+  out.tapLockUntil = num(s.tapLockUntil, 0);
 
   out.owned = {};
   if(s.owned && typeof s.owned === 'object'){
@@ -280,7 +319,7 @@ function normalize(s){
   }
   if(s.levels && typeof s.levels === 'object') out.levels = {...s.levels};
 
-  const known = new Set(['version','money','totalEarned','last','tapDay','tapCount','lastActiveDay','taxPaidDay','owned','upgradeLevels','levels','day','inflation','taxRate','stockPrice','debt','stock','dailyNoise','breakdown','currentEvent','history','todayPlan','stockMult','referralCode','referredBy','referralEarnings','invitedCount']);
+  const known = new Set(['version','money','totalEarned','last','tapDay','tapCount','lastActiveDay','taxPaidDay','owned','upgradeLevels','levels','day','inflation','taxRate','stockPrice','debt','stock','dailyNoise','breakdown','currentEvent','history','todayPlan','stockMult','referralCode','referredBy','referralEarnings','invitedCount','autoclickStrikes','tapLockUntil']);
   for(const k of Object.keys(s)){
     if(!known.has(k)) out[k] = s[k];
   }
@@ -304,6 +343,11 @@ const MIGRATIONS = {
     s.referredBy = s.referredBy || '';
     s.referralEarnings = s.referralEarnings || 0;
     s.invitedCount = s.invitedCount || 0;
+    return s;
+  },
+  7: (s) => {
+    s.autoclickStrikes = s.autoclickStrikes || 0;
+    s.tapLockUntil = s.tapLockUntil || 0;
     return s;
   }
 };
@@ -359,6 +403,7 @@ function save(){
 }
 
 let state = load(), toastTimer;
+let tapTimes = [];
 
 function todayStr(){
   const d = new Date();
@@ -402,6 +447,107 @@ function toast(msg){
   clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 1500);
 }
 
+/* ================================================================
+   2.0 АНТИАВТОКЛИКЕР
+   ================================================================ */
+function showAnticheatModal(title, text, icon, mode){
+  const modal = $('acModal');
+  const box = $('acModalBox');
+  $('acModalIcon').textContent = icon || '⚠️';
+  $('acModalTitle').textContent = title;
+  $('acModalText').textContent = text;
+  box.className = 'ac-modal' + (mode ? ' ' + mode : '');
+  modal.classList.add('show');
+}
+$('acModalBtn').onclick = () => {
+  $('acModal').classList.remove('show');
+  render();
+};
+
+function handleAutoclickViolation(reason){
+  tapTimes = [];
+  state.autoclickStrikes = (state.autoclickStrikes || 0) + 1;
+  state.tapLockUntil = Date.now() + 6000;
+
+  if(state.autoclickStrikes === 1){
+    save();
+    showAnticheatModal(
+      '⚠️ Предупреждение 1 из 2',
+      `Обнаружено подозрительно быстрое или неестественное нажатие (${reason}).\n\nИспользование автокликеров и скриптов запрещено. При повторном нарушении — крайнее предупреждение. После него — полное обнуление аккаунта.`,
+      '⚠️'
+    );
+  } else if(state.autoclickStrikes === 2){
+    save();
+    showAnticheatModal(
+      '⛔ Крайнее предупреждение 2 из 2',
+      `Снова обнаружено использование автокликера (${reason}).\n\nЕщё одна попытка — и весь аккаунт (деньги, бизнесы, улучшения) будет ПОЛНОСТЬЮ ОБНУЛЁН без возможности восстановления.`,
+      '⛔',
+      'final'
+    );
+  } else {
+    state = fresh();
+    tapTimes = [];
+    save();
+    showAnticheatModal(
+      '💀 Аккаунт обнулён',
+      'Обнаружено повторное использование автокликера после двух предупреждений. Весь игровой прогресс сброшен.',
+      '💀',
+      'wipe'
+    );
+  }
+  render();
+}
+
+function checkAutoclicker(ev){
+  const now = performance.now();
+
+  if(ev && ev.isTrusted === false){
+    handleAutoclickViolation('синтетический клик');
+    return true;
+  }
+
+  tapTimes = tapTimes.filter(t => now - t < 1500);
+  tapTimes.push(now);
+
+  const inLast1000 = tapTimes.filter(t => now - t <= 1000).length;
+  const inLast400  = tapTimes.filter(t => now - t <= 400).length;
+
+  if(inLast1000 > 25){
+    handleAutoclickViolation('слишком высокая частота: ' + inLast1000 + ' нажатий/сек');
+    return true;
+  }
+  if(inLast400 > 12){
+    handleAutoclickViolation('слишком быстрый поток нажатий');
+    return true;
+  }
+
+  const recent = tapTimes.slice(-13);
+  if(recent.length >= 9){
+    const diffs = [];
+    for(let i = 1; i < recent.length; i++) diffs.push(recent[i] - recent[i-1]);
+    const fast = diffs.filter(d => d < 35).length;
+    if(fast >= diffs.length * 0.8){
+      handleAutoclickViolation('интервалы меньше 35 мс');
+      return true;
+    }
+    if(diffs.length >= 10){
+      const mean = diffs.reduce((a,b)=>a+b,0) / diffs.length;
+      if(mean < 110){
+        const variance = diffs.reduce((a,b)=>a + Math.pow(b-mean,2),0) / diffs.length;
+        const std = Math.sqrt(variance);
+        if(std < 12){
+          handleAutoclickViolation('механически ровные интервалы');
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/* ================================================================
+   2.1 СПРОС И ПРЕДЛОЖЕНИЕ
+   ================================================================ */
 function demandMultiplier(b){
   let m = 1;
   m += 0.12 * (state.upgradeLevels.adv || 0);
@@ -426,6 +572,9 @@ function businessClients(b){
   return perUnit * units;
 }
 
+/* ================================================================
+   2.2 ДНЕВНОЙ ПЛАН
+   ================================================================ */
 function computeDayPlan(consumeStock = true){
   const active = catalog.filter(b => !b.dev && (state.owned[b.id]||0) > 0);
   if(!active.length){
@@ -477,6 +626,9 @@ function recomputePlan(){ computeDayPlan(false); }
 function dailyNet(){ return state.todayPlan ? state.todayPlan.totalNet : 0; }
 function income(){ return dailyNet() / 86400; }
 
+/* ================================================================
+   2.3 НАЛОГИ
+   ================================================================ */
 function taxCost(b){
   const plan = state.todayPlan && state.todayPlan.byId ? state.todayPlan.byId[b.id] : null;
   if(!plan || plan.net <= 0) return 0;
@@ -525,6 +677,9 @@ function payDailyTax(){
   save(); render();
 }
 
+/* ================================================================
+   2.4 КРЕДИТ И БАНКРОТСТВО
+   ================================================================ */
 function totalBusinessValue(){
   let v = 0;
   catalog.forEach(b => { v += (state.owned[b.id]||0) * b.base * state.inflation; });
@@ -556,6 +711,9 @@ function checkBankruptcy(){
   }
 }
 
+/* ================================================================
+   2.5 СКЛАД
+   ================================================================ */
 function buyStock(qty){
   const cap = stockCapacity();
   if(state.stock + qty > cap){ toast('Склад переполнен'); return; }
@@ -566,6 +724,9 @@ function buyStock(qty){
   toast(`Закуплено ${qty} ед. за ${fmt(cost)} MIL`);
 }
 
+/* ================================================================
+   2.6 СОБЫТИЯ
+   ================================================================ */
 function rollEvent(){
   state.currentEvent = null;
   if(Math.random() > 0.4) return;
@@ -598,6 +759,9 @@ function rollEvent(){
   }
 }
 
+/* ================================================================
+   2.7 СМЕНА ДНЯ
+   ================================================================ */
 function ensureDay(){
   const today = todayStr();
   if(state.lastActiveDay === today) return;
@@ -634,6 +798,9 @@ function ensureDay(){
   save();
 }
 
+/* ================================================================
+   2.8 РЕФЕРАЛЫ
+   ================================================================ */
 function getReferralCode(){
   if(state.referralCode) return state.referralCode;
   let code;
@@ -711,6 +878,9 @@ function autoAcceptIncomingRef(){
   incomingRef = null;
 }
 
+/* ================================================================
+   3. UI
+   ================================================================ */
 const bizRefs = {}, upRefs = {};
 
 function buildBusinessList(){
@@ -1023,9 +1193,14 @@ function render(){
   $('tapCount').textContent = (state.tapCount||0) + ' / ' + TAP_LIMIT;
 
   const tapsLeft = TAP_LIMIT - (state.tapCount||0);
-  $('tapHint').textContent = tapsLeft > 0
+  const strikes = state.autoclickStrikes || 0;
+  let hint = tapsLeft > 0
     ? `Нажми на монету и заработай +${tapValue()} MIL`
     : 'Дневной лимит нажатий исчерпан. Возвращайся завтра!';
+  if(strikes > 0 && strikes <= 2){
+    hint += ` · ⚠ Автокликер: предупреждение ${strikes}/2`;
+  }
+  $('tapHint').textContent = hint;
 
   catalog.forEach(b => {
     const r = bizRefs[b.id];
@@ -1092,6 +1267,9 @@ function focusBusiness(id){
   if(b) toast(b.dev ? 'В разработке: ' + b.name : 'Выбери бизнес: ' + b.name);
 }
 
+/* ================================================================
+   4. 3D-ГОРОД
+   ================================================================ */
 let THREE = null;
 let renderer, scene, camera, clock, raycaster;
 let cityCanvas, cityReady = false;
@@ -1785,6 +1963,9 @@ function animate(){
   renderer.render(scene, camera);
 }
 
+/* ================================================================
+   5. ЗАПУСК
+   ================================================================ */
 buildBusinessList();
 buildUpgradeList();
 ensureTapDay();
@@ -1793,6 +1974,11 @@ if(!state.todayPlan) computeDayPlan(true);
 getReferralCode();
 autoAcceptIncomingRef();
 render();
+
+/* запрет выделения/контекстного меню на монете */
+$('tapCoin').addEventListener('contextmenu', e => e.preventDefault());
+$('tapCoin').addEventListener('selectstart', e => e.preventDefault());
+$('tapCoin').addEventListener('dragstart', e => e.preventDefault());
 
 (function offlineBonus(){
   const elapsed = Math.min(8*60*60, Math.max(0, Math.floor((Date.now() - (state.last || Date.now())) / 1000)));
@@ -1805,22 +1991,30 @@ render();
 })();
 
 $('tapCoin').onclick = e => {
+  if(Date.now() < (state.tapLockUntil || 0)) return;
+
+  if(checkAutoclicker(e)) return;
+
   ensureTapDay();
+
   if((state.tapCount || 0) >= TAP_LIMIT){
     toast('Дневной лимит нажатий исчерпан. Возвращайся завтра!');
     return;
   }
+
   state.tapCount = (state.tapCount || 0) + 1;
   const gain = tapValue();
   state.money += gain;
   state.totalEarned += gain;
+
   const f = document.createElement('span');
   f.className = 'float';
   f.textContent = '+' + gain + ' MIL';
   f.style.left = (e.clientX || window.innerWidth / 2) + 'px';
-  f.style.top = (e.clientY || window.innerHeight / 2) + 'px';
+  f.style.top  = (e.clientY || window.innerHeight / 2) + 'px';
   document.body.appendChild(f);
   setTimeout(() => f.remove(), 800);
+
   save(); render();
 };
 
